@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salah Belachmi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(26, 26, 46, 0.95);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+            z-index: 1;
+        }
+        
+        /* Typed Animation */
+        .typed-cursor {
+            opacity: 1;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        /* About Section */
+        .about-img {
+            border-radius: 15px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .about-img:hover {
+            transform: translateY(-10px);
+        }
+        
+        /* Projects Section */
+        .project-card {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        /* Skills Section */
+        .skill-bar {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+            transition: width 1.5s ease;
+        }
+        
+        /* Contact Form */
+        .contact-input {
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(58, 134, 255, 0.25);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">Salah Belachmi</a>
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="text-gray-800 hover:text-primary transition">Home</a>
+                <a href="#about" class="text-gray-800 hover:text-primary transition">About</a>
+                <a href="#projects" class="text-gray-800 hover:text-primary transition">Projects</a>
+                <a href="#skills" class="text-gray-800 hover:text-primary transition">Skills</a>
+                <a href="#contact" class="text-gray-800 hover:text-primary transition">Contact</a>
+            </div>
+            <button class="md:hidden text-gray-800 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero bg-gray-100">
+        <div class="hero-bg"></div>
+        <div class="container mx-auto px-6 hero-content">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 animate" style="animation-delay: 0.2s;">Hi, I'm <span class="text-accent">Professional</span></h1>
+                <div class="text-2xl md:text-3xl font-medium text-white mb-8 animate" style="animation-delay: 0.5s;">
+                    <span id="typed-text" class="text-white"></span>
+                    <span class="typed-cursor">|</span>
+                </div>
+                <div class="flex space-x-4 animate" style="animation-delay: 0.8s;">
+                    <a href="#contact" class="px-6 py-3 bg-accent text-white rounded-full font-medium hover:bg-opacity-90 transition">Hire Me</a>
+                    <a href="#projects" class="px-6 py-3 bg-white bg-opacity-10 text-white rounded-full font-medium hover:bg-opacity-20 transition border border-white">View Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">About <span class="text-primary">Me</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-12"></div>
+            
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/3 mb-10 lg:mb-0 lg:pr-12">
+                    <img src="Profile.png" alt="Professional headshot of a web developer smiling wearing business casual attire in a modern office environment" class="about-img w-full">
+                </div>
+                <div class="lg:w-2/3">
+                    <h3 class="text-2xl font-bold mb-4">Who am I?</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        I'm a passionate web developer with over 5 years of experience creating modern, responsive websites and applications. I specialize in front-end development but also have strong backend skills, making me a versatile full-stack developer.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        My approach combines technical expertise with creative problem-solving to deliver solutions that are both functional and visually stunning. I believe in writing clean, maintainable code and staying up-to-date with the latest industry trends.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold mb-2">Personal Information</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center"><span class="text-primary mr-2"><i class="fas fa-calendar-alt"></i></span> Birthday: 15 June 1990</li>
+                                <li class="flex items-center"><span class="text-primary mr-2"><i class="fas fa-phone"></i></span> Phone: +1 234 567 890</li>
+                                <li class="flex items-center"><span class="text-primary mr-2"><i class="fas fa-envelope"></i></span> Email: professional@example.com</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">Interests & Hobbies</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Programming</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Photography</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Travel</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Music</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">My <span class="text-primary">Projects</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-12"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/320e46a6-da32-47f7-8eaf-976911d1530d.png" alt="Modern e-commerce website dashboard showing analytics graphs and product listings" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">E-commerce Platform</h3>
+                                <p class="text-gray-200 mb-4">Full-featured online store with payment integration</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e8249ee9-f352-4293-be9e-5844672aab7a.png" alt="Mobile banking application interface with transaction history and financial graphs" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">Banking App</h3>
+                                <p class="text-gray-200 mb-4">Secure mobile banking experience</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ff1bc771-a93d-471e-a12e-46fdf4d70a99.png" alt="Task management application with colorful kanban board and productivity charts" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">Task Manager</h3>
+                                <p class="text-gray-200 mb-4">Productivity app with team collaboration</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1b06e721-373d-4a52-8744-c22626268cfa.png" alt="Social media analytics dashboard with user engagement metrics and content performance" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">Social Analytics</h3>
+                                <p class="text-gray-200 mb-4">Track and analyze social media performance</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e56b5d4-1087-4941-ba5b-c885e0ceda1c.png" alt="Healthcare appointment scheduling system with calendar interface and patient records" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">Health Portal</h3>
+                                <p class="text-gray-200 mb-4">Patient management system</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6fa661b7-fd41-48fe-b5e3-7d5424e25146.png" alt="Real estate property listing website with interactive maps and high-resolution property images" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 project-overlay flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold mb-2">Real Estate Platform</h3>
+                                <p class="text-gray-200 mb-4">Online property marketplace</p>
+                                <a href="#" class="text-accent font-medium">View Details →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="px-8 py-3 bg-primary text-white rounded-full font-medium hover:bg-opacity-90 transition inline-flex items-center">
+                    View All Projects
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">My <span class="text-primary">Skills</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-12"></div>
+            
+            <div class="flex flex-wrap -mx-4 mb-12">
+                <div class="w-full md:w-1/2 px-4 mb-8">
+                    <h3 class="text-xl font-bold mb-2">Frontend Skills</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>HTML5</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>CSS3/SASS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>JavaScript</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>React</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 px-4 mb-8">
+                    <h3 class="text-xl font-bold mb-2">Backend Skills</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Node.js</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Python</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MySQL</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MongoDB</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 0;" data-width="70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h3 class="text-xl font-bold mb-6">Other Skills & Tools</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="px-4 py-2 bg-gray-100 rounded-full text-center">
+                        <i class="fab fa-git-alt text-2xl text-primary mb-1 block"></i>
+                        <span>Git</span>
+                    </div>
+                    <div class="px-4 py-2 bg-gray-100 rounded-full text-center">
+                        <i class="fab fa-figma text-2xl text-primary mb-1 block"></i>
+                        <span>Figma</span>
+                    </div>
+                    <div class="px-4 py-2 bg-gray-100 rounded-full text-center">
+                        <i class="fas fa-server text-2xl text-primary mb-1 block"></i>
+                        <span>Docker</span>
+                    </div>
+                    <div class="px-4 py-2 bg-gray-100 rounded-full text-center">
+                        <i class="fas fa-cloud text-2xl text-primary mb-1 block"></i>
+                        <span>AWS</span>
+                    </div>
+                    <div class="px-4 py-2 bg-gray-100 rounded-full text-center">
+                        <i class="fas fa-mobile-alt text-2xl text-primary mb-1 block"></i>
+                        <span>React Native</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Get In <span class="text-primary">Touch</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-12"></div>
+            
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-12">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <p class="text-gray-600 mb-8">
+                        Feel free to reach out to me for any questions or opportunities. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full text-primary mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Location</h4>
+                                <p class="text-gray-600">San Francisco, California</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full text-primary mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-gray-600">professional@example.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full text-primary mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Phone</h4>
+                                <p class="text-gray-600">+1 234 567 890</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition">
+                                <i class="fab fa-github text-gray-700"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition">
+                                <i class="fab fa-linkedin-in text-blue-600"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition">
+                                <i class="fab fa-twitter text-blue-400"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition">
+                                <i class="fab fa-instagram text-pink-500"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <form id="contact-form" class="bg-white p-8 rounded-lg shadow-sm">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border contact-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Your Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border contact-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border contact-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 border contact-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-md font-medium hover:bg-opacity-90 transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-4">Portfolio</h3>
+            <p class="text-gray-400 mb-6">Crafting exceptional digital experiences</p>
+            
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6">
+                <p class="text-gray-400">© 2023 Portfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Typed Text Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Typed Text
+            const typedTextSpan = document.getElementById("typed-text");
+            const textArray = ["Web Developer", "UI/UX Designer", "Problem Solver", "Tech Enthusiast"];
+            const typingDelay = 100;
+            const erasingDelay = 50;
+            const newTextDelay = 2000;
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 500);
+                }
+            }
+
+            setTimeout(type, 1000);
+            
+            // Animate elements on scroll
+            const animateElements = document.querySelectorAll('.animate');
+            const animateOnScroll = function() {
+                animateElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll();
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Navbar scroll effect
+            const navbar = document.querySelector('nav');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                    navbar.classList.remove('text-gray-800');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                    navbar.classList.add('text-gray-800');
+                }
+            });
+
+            // Show/hide back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.style.opacity = '1';
+                    backToTopButton.style.visibility = 'visible';
+                } else {
+                    backToTopButton.style.opacity = '0';
+                    backToTopButton.style.visibility = 'hidden';
+                }
+            });
+
+            // Back to top functionality
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const skillsSection = document.getElementById('skills');
+            
+            const animateSkills = function() {
+                const sectionPosition = skillsSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionPosition < windowHeight - 100) {
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width;
+                    });
+                }
+            };
+            
+            window.addEventListener('scroll', animateSkills);
+            animateSkills();
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('.md\\:hidden');
+            mobileMenuButton.addEventListener('click', function() {
+                const menu = document.querySelector('.md\\:flex');
+                menu.classList.toggle('hidden');
+            });
+            
+            // Form submission
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
+
